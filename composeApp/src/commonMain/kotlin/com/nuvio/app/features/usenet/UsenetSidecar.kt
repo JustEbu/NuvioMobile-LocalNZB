@@ -123,7 +123,6 @@ internal class UsenetSidecar(
 
     private fun preparationKey(stream: StreamItem, season: Int?, episode: Int?, profileId: Int?): PreparationKey {
         val configuration = settings()
-        val isLocalNzb = LocalNzbBridge.isLocalUrl(stream.nzbUrl)
         val (engineSeason, engineEpisode) = engineEpisode(stream, season, episode)
         return PreparationKey(stream.nzbUrl, stream.nzbServers, nzbHeaders(stream, configuration), stream.fileIdx,
             stream.fileMustInclude, engineSeason, engineEpisode, configuration, profileId)
@@ -310,6 +309,7 @@ internal class UsenetSidecar(
 
     private suspend fun openLocked(stream: StreamItem, season: Int?, episode: Int?, profileId: Int?): StreamItem {
         val configuration = settings()
+        val isLocalNzb = LocalNzbBridge.isLocalUrl(stream.nzbUrl)
         val trace = Trace(configuration.fastMkvStartup, configuration.fastNzbFetch)
         var previousId = sessionId
         var openedId: String? = null
