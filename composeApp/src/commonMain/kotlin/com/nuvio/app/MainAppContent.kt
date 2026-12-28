@@ -163,6 +163,9 @@ import com.nuvio.app.features.player.LockPlayerToLandscape
 import com.nuvio.app.features.player.HidePlayerSystemBars
 import com.nuvio.app.features.player.rememberExternalPlayerLauncher
 import com.nuvio.app.features.profiles.ProfileRepository
+import com.nuvio.app.features.usenet.LOCAL_NZB_ADDON_ID
+import com.nuvio.app.features.usenet.LOCAL_NZB_ADDON_NAME
+import com.nuvio.app.features.usenet.LocalNzbBridge
 import com.nuvio.app.features.settings.AccountSettingsScreen
 import com.nuvio.app.features.settings.AddonsSettingsScreen
 import com.nuvio.app.features.settings.ContinueWatchingSettingsScreen
@@ -257,6 +260,31 @@ internal fun MainAppContent(
                 onLocalNavigate = if (posterNavigationEnabled) posterNavigation::navigate else null,
                 onLocalPop = if (posterNavigationEnabled) posterNavigation::clear else null,
             )
+        }
+        DisposableEffect(navController) {
+            val handler: (String, com.nuvio.app.features.streams.StreamItem) -> Unit = { title, resolved ->
+                val launch = PlayerLaunch(
+                    profileId = ProfileRepository.activeProfileId,
+                    title = title,
+                    sourceUrl = resolved.url.orEmpty(),
+                    externalSubtitles = resolved.externalSubtitles,
+                    streamTitle = resolved.behaviorHints.filename ?: title,
+                    providerName = LOCAL_NZB_ADDON_NAME,
+                    providerAddonId = LOCAL_NZB_ADDON_ID,
+                    parentMetaId = "$LOCAL_NZB_ADDON_ID:${title.hashCode()}",
+                    parentMetaType = "movie",
+                    sourceFilename = resolved.behaviorHints.filename,
+                    stream = resolved,
+                )
+                val launchId = PlayerLaunchStore.put(launch)
+                navController.navigate(PlayerRoute(launchId = launchId, title = launch.title))
+            }
+            LocalNzbBridge.onLaunchPlayer = handler
+            onDispose {
+                if (LocalNzbBridge.onLaunchPlayer === handler) {
+                    LocalNzbBridge.onLaunchPlayer = null
+                }
+            }
         }
         val appUpdaterController = rememberAppUpdaterController()
         RewatchPromptHost()

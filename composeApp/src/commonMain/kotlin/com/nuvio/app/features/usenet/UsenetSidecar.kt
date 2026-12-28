@@ -123,6 +123,7 @@ internal class UsenetSidecar(
 
     private fun preparationKey(stream: StreamItem, season: Int?, episode: Int?, profileId: Int?): PreparationKey {
         val configuration = settings()
+        val isLocalNzb = LocalNzbBridge.isLocalUrl(stream.nzbUrl)
         val (engineSeason, engineEpisode) = engineEpisode(stream, season, episode)
         return PreparationKey(stream.nzbUrl, stream.nzbServers, nzbHeaders(stream, configuration), stream.fileIdx,
             stream.fileMustInclude, engineSeason, engineEpisode, configuration, profileId)
@@ -338,8 +339,8 @@ internal class UsenetSidecar(
                     put("maxConnections", configuration.maxConnections)
                     put("fastMkvStartup", configuration.fastMkvStartup)
                     put("fastNzbFetch", configuration.fastNzbFetch)
-                    put("cacheNzb", configuration.cacheNzb)
-                    put("allowPrivateNetwork", configuration.allowPrivateNetwork)
+                    put("cacheNzb", if (isLocalNzb) false else configuration.cacheNzb)
+                    put("allowPrivateNetwork", configuration.allowPrivateNetwork || isLocalNzb)
                     put("holeFilling", configuration.holeFilling)
                     put("maxMissingArticles", configuration.maxMissingArticles)
                     put("maxConsecutiveMissing", configuration.maxConsecutiveMissing)
@@ -391,15 +392,17 @@ internal class UsenetSidecar(
             trace.engine = result["startup"] as? JsonObject ?: JsonObject(emptyMap())
             // Only an NZB the engine says it fetched counts as a download from the indexer.
             val nzbLookup = (trace.engine["nzbCache"] as? JsonObject)?.optString("lookup")
-            if (nzbLookup == "miss" || nzbLookup == "disabled") stats?.grabbed(stream.nzbUrl)
+            if (!isLocalNzb && (nzbLookup == "miss" || nzbLookup == "disabled")) stats?.grabbed(stream.nzbUrl)
             synchronized(tracesLock) { traces[url] = trace }
             previousId?.let(::retireSessionLocked)
             resolved
         } catch (e: Exception) {
             // Prefetches open here too, so a release found unplayable before it was chosen counts.
             (e as? UsenetPreparationException)?.failure?.let {
-                unplayable.record(stream, it)
-                if (it in UnplayableReleases.KINDS) stats?.unavailable(stream.nzbUrl)
+                if (!isLocalNzb) {
+                    unplayable.record(stream, it)
+                    if (it in UnplayableReleases.KINDS) stats?.unavailable(stream.nzbUrl)
+                }
             }
             // An open the engine refused never becomes a session to close: what its providers did,
             // such as the articles they lacked, came with the refusal.

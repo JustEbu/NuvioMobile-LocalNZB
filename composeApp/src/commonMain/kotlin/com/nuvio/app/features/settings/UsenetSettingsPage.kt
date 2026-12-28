@@ -7,7 +7,18 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Dns
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.TravelExplore
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.style.TextOverflow
+import com.nuvio.app.features.usenet.LocalNzbPlatform
+import com.nuvio.app.features.usenet.rememberLocalNzbController
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -270,6 +281,61 @@ internal fun LazyListScope.usenetSettingsContent(
             }
         }
 
+        if (LocalNzbPlatform.isSupported) {
+            Spacer(modifier = Modifier.height(NuvioTokens.Space.s16))
+            val localNzb = rememberLocalNzbController()
+            SettingsSection(title = "Lokale NZB-Datei", isTablet = isTablet) {
+                SettingsGroup(isTablet = isTablet) {
+                    SettingsNavigationRow(
+                        title = if (localNzb.isLoading) "NZB wird geladen..." else "NZB-Datei öffnen",
+                        description = "Lokal heruntergeladene .nzb direkt abspielen (kein Indexer nötig)",
+                        icon = Icons.Rounded.PlayArrow,
+                        enabled = !localNzb.isLoading,
+                        isTablet = isTablet,
+                        onClick = { localNzb.openPicker() },
+                    )
+                    localNzb.errorMessage?.let { msg ->
+                        Text(
+                            text = msg,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.padding(horizontal = if (isTablet) 20.dp else 16.dp, vertical = 8.dp),
+                        )
+                    }
+                    if (localNzb.entries.isNotEmpty()) {
+                        SettingsGroupDivider(isTablet = isTablet)
+                        SourcesLabel("Zuletzt geöffnete NZBs", isTablet)
+                        localNzb.entries.forEach { entry ->
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable(enabled = !localNzb.isLoading) { localNzb.play(entry) }
+                                    .padding(horizontal = if (isTablet) 20.dp else 16.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                                    Text(
+                                        text = entry.displayName,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                    )
+                                    Text(
+                                        text = "${(entry.sizeBytes / 1024L).coerceAtLeast(1L)} KB",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.nuvio.colors.textMuted,
+                                    )
+                                }
+                                TextButton(onClick = { localNzb.remove(entry) }) {
+                                    Text("Löschen")
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
         Spacer(modifier = Modifier.height(NuvioTokens.Space.s16))
         SettingsSection(title = stringResource(Res.string.usenet_section_search), isTablet = isTablet) {
             SettingsGroup(isTablet = isTablet) {
