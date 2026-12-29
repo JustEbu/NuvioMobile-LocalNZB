@@ -2,55 +2,47 @@
 
   <img src="https://nuvio.tv/assets/nuvio-app-logo-wordmark.webp" alt="Nuvio" width="320" />
 
+  <h1>NuvioMobile-LocalNZB</h1>
+
   <p>
-    A free, open-source media app for your phone, your desktop, and the TV you already own.
-    <br />
-    Bring your own sources. Nuvio turns them into a library with artwork, ratings, subtitles, and your place saved on every screen.
+    Android fork of <a href="https://github.com/NuvioMedia/NuvioMobile">NuvioMobile</a> with direct local <code>.nzb</code> import and streaming — <strong>no indexer required</strong>.
   </p>
 
-  [Website](https://nuvio.tv) · [GitHub releases](https://github.com/NuvioMedia/NuvioMobile/releases/latest) · [Support Nuvio](https://nuvio.tv/support)
+  <a href="https://github.com/JustEbu/NuvioMobile-LocalNZB/releases/tag/latest-local-nzb">Latest APK</a> ·
+  <a href="https://github.com/JustEbu/NuvioMobile-LocalNZB/actions">GitHub Actions</a> ·
+  <a href="https://github.com/NuvioMedia/NuvioMobile">Upstream NuvioMobile</a>
 
 </div>
 
-## Get Nuvio Mobile
+## What's different in this fork
 
-- [Android on Google Play](https://play.google.com/store/apps/details?id=com.nuvio.app)
-- [Android APK](https://github.com/NuvioMedia/NuvioMobile/releases/latest)
-- iOS via AltStore or SideStore: add [this source URL](https://raw.githubusercontent.com/NuvioMedia/NuvioMobile/cmp-rewrite/store.json) in the app's Sources section, then install Nuvio.
-- iOS beta builds: add [the beta source URL](https://raw.githubusercontent.com/NuvioMedia/NuvioMobile/cmp-rewrite/store-beta.json) instead to get pre-releases as well.
+- **Open local `.nzb` files directly** from the **Search** screen (and as a fallback inside **Settings → Usenet**).
+- **No indexer needed:** uses the built-in `nuvio-usenet-engine` (unmodified) together with your locally configured NNTP provider(s).
+- **Recent NZBs list:** keeps recently opened `.nzb` files locally (max. 30 entries / 50 MB per file / 150 MB total) for quick replay or deletion.
+- **Safe & lightweight:** serves the selected NZB via an ephemeral `127.0.0.1` token URL with streaming I/O, atomic imports, magic-byte format hints (`.gz`/`.zip`/`.rar`/`.7z`/`.pdf`), and `XmlPullParser` validation with external DTDs disabled.
+- **Android only:** iOS is not modified (local NZB support is stubbed out on iOS).
+
+## Get the APK
+
+- Download the latest build from **[Releases → `latest-local-nzb`](https://github.com/JustEbu/NuvioMobile-LocalNZB/releases/tag/latest-local-nzb)** *(never expires, updated automatically by GitHub Actions)*.
+- In the app, go to **Settings → Usenet** and add at least one **NNTP provider** (no indexer required).
+- Open the **Search** tab and tap **„NZB-Datei öffnen“**.
+
+For the original unmodified app (Google Play / iOS via AltStore or SideStore), please use the official **[NuvioMedia/NuvioMobile](https://github.com/NuvioMedia/NuvioMobile)** repository.
 
 ## Build from source
 
+### Option 1: GitHub Actions (no local SDK required)
+
+1. Go to **[Actions → Build LocalNZB APK](https://github.com/JustEbu/NuvioMobile-LocalNZB/actions/workflows/build-local-nzb.yml)**.
+2. Click **Run workflow** on branch `cmp-rewrite`.
+3. Download the APK from the `latest-local-nzb` release or from the workflow artifacts (retained for 90 days).
+
+### Option 2: Local Android build
+
+Requires Android Studio and the Android SDK.
+
 ```bash
-git clone https://github.com/NuvioMedia/NuvioMobile.git
-cd NuvioMobile
-```
-
-### Android
-
-Android development requires Android Studio and the Android SDK.
-
-```bash
+git clone https://github.com/JustEbu/NuvioMobile-LocalNZB.git
+cd NuvioMobile-LocalNZB
 ./gradlew :androidApp:assembleFullDebug
-```
-
-### iOS
-
-iOS development requires macOS and Xcode.
-
-```bash
-env NUVIO_IOS_DISTRIBUTION=full xcodebuild \
-  -project iosApp/iosApp.xcodeproj \
-  -scheme iosApp \
-  -configuration Debug \
-  -sdk iphonesimulator \
-  -derivedDataPath build/ios-derived-full-simulator \
-  CODE_SIGNING_ALLOWED=NO \
-  build
-```
-
-The shared app is built with Kotlin Multiplatform and Compose Multiplatform.
-
-## License
-
-[GNU General Public License v3.0](./LICENSE)
