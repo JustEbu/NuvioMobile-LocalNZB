@@ -24,7 +24,7 @@
 
 ## Get the APK
 
-- Download the latest build from **[Releases → `latest-local-nzb`](https://github.com/JustEbu/NuvioMobile-LocalNZB/releases/tag/latest-local-nzb)** *(never expires, updated automatically by GitHub Actions)*.
+- Download the latest build from **[Releases → `latest-local-nzb`](https://github.com/JustEbu/NuvioMobile-LocalNZB/releases/tag/latest-local-nzb)**.
 - In the app, go to **Settings → Usenet** and add at least one **NNTP provider** (no indexer required).
 - Open the **Search** tab and tap **“Open NZB file”**.
 
