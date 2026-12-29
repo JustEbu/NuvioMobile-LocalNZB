@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_nzb_section_title">Local NZB file</string>
+    <string name="local_nzb_open_title">Open NZB file</string>
+    <string name="local_nzb_loading_title">Loading NZB...</string>
+    <string name="local_nzb_open_desc_settings">Play a downloaded .nzb directly (no indexer required)</string>
+    <string name="local_nzb_open_desc_search">Pick a local file &amp; stream directly</string>
+    <string name="local_nzb_recent_title">Recent NZBs</string>
+    <string name="local_nzb_remove">Remove</string>
+    <string name="local_nzb_show_less">Show less</string>
+    <string name="local_nzb_show_all">Show all (%1$d)</string>
+    <string name="local_nzb_error_no_provider">Please add at least one active NNTP provider in Settings → Usenet first.</string>
+    <string name="local_nzb_error_player_unavailable">Could not open the player.</string>
+    <string name="local_nzb_error_open_failed">Could not open NZB file.</string>
+    <string name="local_nzb_error_import_failed">Could not import NZB file.</string>
+    <string name="local_nzb_error_file_missing">The saved NZB file could not be found anymore.</string>
+    <string name="local_nzb_error_cannot_read">Could not open the selected file.</string>
+    <string name="local_nzb_error_too_large">File is larger than 50 MB.</string>
+    <string name="local_nzb_error_empty">The file is empty.</string>
+    <string name="local_nzb_error_gzip">This is a compressed .gz/.nzb.gz file — please extract it first.</string>
+    <string name="local_nzb_error_zip">This is a ZIP archive — please extract the .nzb file first.</string>
+    <string name="local_nzb_error_rar">This is a RAR archive — please extract the .nzb file first.</string>
+    <string name="local_nzb_error_7z">This is a 7z archive — please extract the .nzb file first.</string>
+    <string name="local_nzb_error_pdf">This is a PDF file, not an .nzb file.</string>
+    <string name="local_nzb_error_xml">Invalid or corrupted NZB file (XML error).</string>
+    <string name="local_nzb_error_bad_root">Not a valid NZB file (root element is &lt;%1$s&gt;).</string>
+    <string name="local_nzb_error_no_root">The file does not contain an &lt;nzb&gt; element.</string>
+    <string name="local_nzb_error_no_segments">The NZB file contains no valid file or segment entries.</string>
+</resources>

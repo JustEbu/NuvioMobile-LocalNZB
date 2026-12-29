@@ -79,6 +79,13 @@ import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import nuvio.composeapp.generated.resources.Res
+import nuvio.composeapp.generated.resources.local_nzb_loading_title
+import nuvio.composeapp.generated.resources.local_nzb_open_desc_search
+import nuvio.composeapp.generated.resources.local_nzb_open_title
+import nuvio.composeapp.generated.resources.local_nzb_recent_title
+import nuvio.composeapp.generated.resources.local_nzb_remove
+import nuvio.composeapp.generated.resources.local_nzb_show_all
+import nuvio.composeapp.generated.resources.local_nzb_show_less
 import nuvio.composeapp.generated.resources.action_retry
 import nuvio.composeapp.generated.resources.compose_nav_search
 import nuvio.composeapp.generated.resources.home_empty_no_sources_title
@@ -588,12 +595,12 @@ private fun LocalNzbSearchSection(
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = if (controller.isLoading) "NZB wird geladen..." else "NZB-Datei öffnen",
+                        text = stringResource(if (controller.isLoading) Res.string.local_nzb_loading_title else Res.string.local_nzb_open_title),
                         style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "Lokal auswählen & direkt streamen",
+                        text = stringResource(Res.string.local_nzb_open_desc_search),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -617,13 +624,13 @@ private fun LocalNzbSearchSection(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = "Zuletzt geöffnete NZBs",
+                    text = stringResource(Res.string.local_nzb_recent_title),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.onBackground,
                 )
                 if (entries.size > 3) {
                     TextButton(onClick = { expanded = !expanded }) {
-                        Text(if (expanded) "Weniger" else "Alle (${entries.size})")
+                        Text(if (expanded) stringResource(Res.string.local_nzb_show_less) else stringResource(Res.string.local_nzb_show_all, entries.size))
                     }
                 }
             }
@@ -657,7 +664,7 @@ private fun LocalNzbSearchSection(
                     IconButton(onClick = { controller.remove(entry) }) {
                         Icon(
                             imageVector = Icons.Rounded.Close,
-                            contentDescription = "Löschen",
+                            contentDescription = stringResource(Res.string.local_nzb_remove),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }

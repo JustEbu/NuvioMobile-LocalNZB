@@ -49,6 +49,12 @@ import com.nuvio.app.features.usenet.UsenetStartupReport
 import com.nuvio.app.features.usenet.UsenetSort
 import com.nuvio.app.features.usenet.UsenetSourceConfiguration
 import nuvio.composeapp.generated.resources.Res
+import nuvio.composeapp.generated.resources.local_nzb_loading_title
+import nuvio.composeapp.generated.resources.local_nzb_open_desc_settings
+import nuvio.composeapp.generated.resources.local_nzb_open_title
+import nuvio.composeapp.generated.resources.local_nzb_recent_title
+import nuvio.composeapp.generated.resources.local_nzb_remove
+import nuvio.composeapp.generated.resources.local_nzb_section_title
 import nuvio.composeapp.generated.resources.usenet_add_indexer
 import nuvio.composeapp.generated.resources.usenet_add_provider
 import nuvio.composeapp.generated.resources.usenet_automatic
@@ -284,11 +290,11 @@ internal fun LazyListScope.usenetSettingsContent(
         if (LocalNzbPlatform.isSupported) {
             Spacer(modifier = Modifier.height(NuvioTokens.Space.s16))
             val localNzb = rememberLocalNzbController()
-            SettingsSection(title = "Lokale NZB-Datei", isTablet = isTablet) {
+            SettingsSection(title = stringResource(Res.string.local_nzb_section_title), isTablet = isTablet) {
                 SettingsGroup(isTablet = isTablet) {
                     SettingsNavigationRow(
-                        title = if (localNzb.isLoading) "NZB wird geladen..." else "NZB-Datei öffnen",
-                        description = "Lokal heruntergeladene .nzb direkt abspielen (kein Indexer nötig)",
+                        title = stringResource(if (localNzb.isLoading) Res.string.local_nzb_loading_title else Res.string.local_nzb_open_title),
+                        description = stringResource(Res.string.local_nzb_open_desc_settings),
                         icon = Icons.Rounded.PlayArrow,
                         enabled = !localNzb.isLoading,
                         isTablet = isTablet,
@@ -304,7 +310,7 @@ internal fun LazyListScope.usenetSettingsContent(
                     }
                     if (localNzb.entries.isNotEmpty()) {
                         SettingsGroupDivider(isTablet = isTablet)
-                        SourcesLabel("Zuletzt geöffnete NZBs", isTablet)
+                        SourcesLabel(stringResource(Res.string.local_nzb_recent_title), isTablet)
                         localNzb.entries.forEach { entry ->
                             Row(
                                 modifier = Modifier
@@ -328,7 +334,7 @@ internal fun LazyListScope.usenetSettingsContent(
                                     )
                                 }
                                 TextButton(onClick = { localNzb.remove(entry) }) {
-                                    Text("Löschen")
+                                    Text(stringResource(Res.string.local_nzb_remove))
                                 }
                             }
                         }

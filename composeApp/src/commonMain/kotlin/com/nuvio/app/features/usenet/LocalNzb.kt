@@ -6,7 +6,7 @@ import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 
 internal const val LOCAL_NZB_ADDON_ID = "local:nzb"
-internal const val LOCAL_NZB_ADDON_NAME = "Lokale NZB"
+internal const val LOCAL_NZB_ADDON_NAME = "Local NZB"
 
 data class LocalNzbEntry(
     val id: String,

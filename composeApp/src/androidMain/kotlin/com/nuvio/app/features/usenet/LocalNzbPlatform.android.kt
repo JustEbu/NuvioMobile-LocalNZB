@@ -36,6 +36,26 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import nuvio.composeapp.generated.resources.Res
+import nuvio.composeapp.generated.resources.local_nzb_error_7z
+import nuvio.composeapp.generated.resources.local_nzb_error_bad_root
+import nuvio.composeapp.generated.resources.local_nzb_error_cannot_read
+import nuvio.composeapp.generated.resources.local_nzb_error_empty
+import nuvio.composeapp.generated.resources.local_nzb_error_file_missing
+import nuvio.composeapp.generated.resources.local_nzb_error_gzip
+import nuvio.composeapp.generated.resources.local_nzb_error_import_failed
+import nuvio.composeapp.generated.resources.local_nzb_error_no_provider
+import nuvio.composeapp.generated.resources.local_nzb_error_no_root
+import nuvio.composeapp.generated.resources.local_nzb_error_no_segments
+import nuvio.composeapp.generated.resources.local_nzb_error_open_failed
+import nuvio.composeapp.generated.resources.local_nzb_error_pdf
+import nuvio.composeapp.generated.resources.local_nzb_error_player_unavailable
+import nuvio.composeapp.generated.resources.local_nzb_error_rar
+import nuvio.composeapp.generated.resources.local_nzb_error_too_large
+import nuvio.composeapp.generated.resources.local_nzb_error_xml
+import nuvio.composeapp.generated.resources.local_nzb_error_zip
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.getString
 import org.json.JSONArray
 import org.json.JSONObject
 import org.xmlpull.v1.XmlPullParser
@@ -43,6 +63,13 @@ import org.xmlpull.v1.XmlPullParserException
 
 internal actual object LocalNzbPlatform {
     actual val isSupported: Boolean = true
+}
+
+private class LocalNzbUserError(val messageRes: StringResource, val arg: String? = null) : Exception()
+
+private suspend fun Throwable.toLocalNzbMessage(fallback: StringResource): String = when (this) {
+    is LocalNzbUserError -> if (arg != null) getString(messageRes, arg) else getString(messageRes)
+    else -> message?.takeIf { it.isNotBlank() } ?: getString(fallback)
 }
 
 @Composable
@@ -76,13 +103,13 @@ internal actual fun rememberLocalNzbController(): LocalNzbController {
                 opener(displayName, resolved)
             } else {
                 UsenetPlayback.release(resolved.url)
-                errorMessage = "Player konnte nicht geöffnet werden."
+                errorMessage = getString(Res.string.local_nzb_error_player_unavailable)
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (err: Exception) {
             errorMessage = runCatching { UsenetPlayback.failureMessage(err) }
-                .getOrDefault(err.message ?: "NZB konnte nicht geöffnet werden.")
+                .getOrElse { err.toLocalNzbMessage(Res.string.local_nzb_error_open_failed) }
         } finally {
             localUrl?.let(LocalNzbBridge::unregisterLocalUrl)
             server?.close()
@@ -99,20 +126,20 @@ internal actual fun rememberLocalNzbController(): LocalNzbController {
             try {
                 val result = withContext(Dispatchers.IO) { store.importFromUri(uri) }
                 val entry = result.getOrElse { err ->
-                    errorMessage = err.message ?: "Fehler beim Importieren der NZB-Datei."
+                    errorMessage = err.toLocalNzbMessage(Res.string.local_nzb_error_import_failed)
                     return@launch
                 }
                 entries = store.listRecent()
                 val servers = UsenetRepository.sources().servers()
                 if (servers.isEmpty()) {
-                    errorMessage = "Bitte zuerst oben mindestens einen aktiven NNTP-Provider hinzufügen."
+                    errorMessage = getString(Res.string.local_nzb_error_no_provider)
                     return@launch
                 }
                 playFileLocked(entry.displayName, store.resolveFile(entry), servers)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (err: Exception) {
-                errorMessage = err.message ?: "Fehler beim Importieren der NZB-Datei."
+                errorMessage = err.toLocalNzbMessage(Res.string.local_nzb_error_import_failed)
             } finally {
                 isLoading = false
             }
@@ -131,21 +158,21 @@ internal actual fun rememberLocalNzbController(): LocalNzbController {
 
             override fun play(entry: LocalNzbEntry) {
                 if (isLoading) return
-                val file = store.resolveFile(entry)
-                if (!file.isFile) {
-                    entries = store.listRecent()
-                    errorMessage = "Die gespeicherte NZB-Datei wurde nicht mehr gefunden."
-                    return
-                }
-                val servers = UsenetRepository.sources().servers()
-                if (servers.isEmpty()) {
-                    errorMessage = "Bitte zuerst oben mindestens einen aktiven NNTP-Provider hinzufügen."
-                    return
-                }
                 scope.launch {
                     isLoading = true
                     errorMessage = null
                     try {
+                        val file = store.resolveFile(entry)
+                        if (!file.isFile) {
+                            entries = store.listRecent()
+                            errorMessage = getString(Res.string.local_nzb_error_file_missing)
+                            return@launch
+                        }
+                        val servers = UsenetRepository.sources().servers()
+                        if (servers.isEmpty()) {
+                            errorMessage = getString(Res.string.local_nzb_error_no_provider)
+                            return@launch
+                        }
                         store.touch(entry)
                         entries = store.listRecent()
                         playFileLocked(entry.displayName, file, servers)
@@ -296,7 +323,7 @@ private class LocalNzbStore(private val context: Context) {
 
     fun importFromUri(uri: Uri): Result<LocalNzbEntry> = runCatching {
         val input = context.contentResolver.openInputStream(uri)
-            ?: error("Konnte die Datei nicht öffnen.")
+            ?: throw LocalNzbUserError(Res.string.local_nzb_error_cannot_read)
         val tempFile = File(dir, "import-${System.nanoTime()}.tmp")
         try {
             val digest = MessageDigest.getInstance("SHA-256")
@@ -311,7 +338,9 @@ private class LocalNzbStore(private val context: Context) {
                         val read = stream.read(buffer)
                         if (read <= 0) break
                         totalBytes += read
-                        require(totalBytes <= MAX_BYTES) { "Datei ist größer als 50 MB." }
+                        if (totalBytes > MAX_BYTES) {
+                            throw LocalNzbUserError(Res.string.local_nzb_error_too_large)
+                        }
                         if (headLen < head.size) {
                             val toCopy = minOf(read, head.size - headLen)
                             System.arraycopy(buffer, 0, head, headLen, toCopy)
@@ -324,7 +353,7 @@ private class LocalNzbStore(private val context: Context) {
                 }
             }
 
-            require(totalBytes > 0L) { "Die Datei ist leer." }
+            if (totalBytes <= 0L) throw LocalNzbUserError(Res.string.local_nzb_error_empty)
             checkUnsupportedFormat(head, headLen)
             validateNzbXml(tempFile)
 
@@ -365,16 +394,12 @@ private class LocalNzbStore(private val context: Context) {
 
     private fun checkUnsupportedFormat(head: ByteArray, length: Int) {
         when {
-            head.startsWith(MAGIC_GZIP, length) ->
-                error("Das ist eine komprimierte .gz/.nzb.gz-Datei – bitte zuerst entpacken.")
+            head.startsWith(MAGIC_GZIP, length) -> throw LocalNzbUserError(Res.string.local_nzb_error_gzip)
             head.startsWith(MAGIC_ZIP, length) || head.startsWith(MAGIC_ZIP_EMPTY, length) ->
-                error("Das ist eine ZIP-Datei – bitte die .nzb-Datei zuerst entpacken.")
-            head.startsWith(MAGIC_RAR, length) ->
-                error("Das ist ein RAR-Archiv – bitte die .nzb-Datei zuerst entpacken.")
-            head.startsWith(MAGIC_7Z, length) ->
-                error("Das ist ein 7z-Archiv – bitte die .nzb-Datei zuerst entpacken.")
-            head.startsWith(MAGIC_PDF, length) ->
-                error("Das ist eine PDF-Datei und keine .nzb-Datei.")
+                throw LocalNzbUserError(Res.string.local_nzb_error_zip)
+            head.startsWith(MAGIC_RAR, length) -> throw LocalNzbUserError(Res.string.local_nzb_error_rar)
+            head.startsWith(MAGIC_7Z, length) -> throw LocalNzbUserError(Res.string.local_nzb_error_7z)
+            head.startsWith(MAGIC_PDF, length) -> throw LocalNzbUserError(Res.string.local_nzb_error_pdf)
         }
     }
 
@@ -401,8 +426,8 @@ private class LocalNzbStore(private val context: Context) {
                         val name = parser.name
                         if (!sawRoot) {
                             sawRoot = true
-                            require(name.equals("nzb", ignoreCase = true)) {
-                                "Das ist keine gültige NZB-Datei (Root-Element ist <$name>)."
+                            if (!name.equals("nzb", ignoreCase = true)) {
+                                throw LocalNzbUserError(Res.string.local_nzb_error_bad_root, name)
                             }
                         } else if (name.equals("file", ignoreCase = true)) {
                             hasFile = true
@@ -413,12 +438,12 @@ private class LocalNzbStore(private val context: Context) {
                     event = parser.next()
                 }
             }
-        } catch (e: XmlPullParserException) {
-            error("Ungültige oder beschädigte NZB-Datei (XML-Fehler).")
+        } catch (_: XmlPullParserException) {
+            throw LocalNzbUserError(Res.string.local_nzb_error_xml)
         }
 
-        require(sawRoot) { "Die Datei enthält kein <nzb>-Element." }
-        require(hasFile && hasSegment) { "Die NZB-Datei enthält keine gültigen Datei- oder Segment-Einträge." }
+        if (!sawRoot) throw LocalNzbUserError(Res.string.local_nzb_error_no_root)
+        if (!hasFile || !hasSegment) throw LocalNzbUserError(Res.string.local_nzb_error_no_segments)
     }
 
     private fun moveAtomically(tempFile: File, target: File) {

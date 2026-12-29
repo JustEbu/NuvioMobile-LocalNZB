@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_nzb_section_title">Lokale NZB-Datei</string>
+    <string name="local_nzb_open_title">NZB-Datei öffnen</string>
+    <string name="local_nzb_loading_title">NZB wird geladen...</string>
+    <string name="local_nzb_open_desc_settings">Lokal heruntergeladene .nzb direkt abspielen (kein Indexer nötig)</string>
+    <string name="local_nzb_open_desc_search">Lokal auswählen &amp; direkt streamen</string>
+    <string name="local_nzb_recent_title">Zuletzt geöffnete NZBs</string>
+    <string name="local_nzb_remove">Löschen</string>
+    <string name="local_nzb_show_less">Weniger</string>
+    <string name="local_nzb_show_all">Alle (%1$d)</string>
+    <string name="local_nzb_error_no_provider">Bitte zuerst in den Usenet-Einstellungen mindestens einen aktiven NNTP-Provider hinzufügen.</string>
+    <string name="local_nzb_error_player_unavailable">Player konnte nicht geöffnet werden.</string>
+    <string name="local_nzb_error_open_failed">NZB konnte nicht geöffnet werden.</string>
+    <string name="local_nzb_error_import_failed">Fehler beim Importieren der NZB-Datei.</string>
+    <string name="local_nzb_error_file_missing">Die gespeicherte NZB-Datei wurde nicht mehr gefunden.</string>
+    <string name="local_nzb_error_cannot_read">Konnte die Datei nicht öffnen.</string>
+    <string name="local_nzb_error_too_large">Datei ist größer als 50 MB.</string>
+    <string name="local_nzb_error_empty">Die Datei ist leer.</string>
+    <string name="local_nzb_error_gzip">Das ist eine komprimierte .gz/.nzb.gz-Datei – bitte zuerst entpacken.</string>
+    <string name="local_nzb_error_zip">Das ist eine ZIP-Datei – bitte die .nzb-Datei zuerst entpacken.</string>
+    <string name="local_nzb_error_rar">Das ist ein RAR-Archiv – bitte die .nzb-Datei zuerst entpacken.</string>
+    <string name="local_nzb_error_7z">Das ist ein 7z-Archiv – bitte die .nzb-Datei zuerst entpacken.</string>
+    <string name="local_nzb_error_pdf">Das ist eine PDF-Datei und keine .nzb-Datei.</string>
+    <string name="local_nzb_error_xml">Ungültige oder beschädigte NZB-Datei (XML-Fehler).</string>
+    <string name="local_nzb_error_bad_root">Das ist keine gültige NZB-Datei (Root-Element ist &lt;%1$s&gt;).</string>
+    <string name="local_nzb_error_no_root">Die Datei enthält kein &lt;nzb&gt;-Element.</string>
+    <string name="local_nzb_error_no_segments">Die NZB-Datei enthält keine gültigen Datei- oder Segment-Einträge.</string>
+</resources>
