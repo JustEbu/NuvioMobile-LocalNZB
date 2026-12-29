@@ -17,7 +17,7 @@
     <string name="local_nzb_error_cannot_read">Izbrane datoteke ni bilo mogoče odpreti.</string>
     <string name="local_nzb_error_too_large">Datoteka je večja od 50 MB.</string>
     <string name="local_nzb_error_empty">Datoteka je prazna.</string>
-    <string name="local_nzb_error_gzip">To je stisnjena datoteka .gz/.nzb.gz — najprej jo razpakirajte.</string>
+    <string name="local_nzb_error_gzip">Neveljavna ali poškodovana datoteka .gz/.nzb.gz.</string>
     <string name="local_nzb_error_zip">To je arhiv ZIP — najprej razpakirajte datoteko .nzb.</string>
     <string name="local_nzb_error_rar">To je arhiv RAR — najprej razpakirajte datoteko .nzb.</string>
     <string name="local_nzb_error_7z">To je arhiv 7z — najprej razpakirajte datoteko .nzb.</string>

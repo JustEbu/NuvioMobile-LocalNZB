@@ -17,7 +17,7 @@
     <string name="local_nzb_error_cannot_read">Không thể mở tệp đã chọn.</string>
     <string name="local_nzb_error_too_large">Tệp lớn hơn 50 MB.</string>
     <string name="local_nzb_error_empty">Tệp trống.</string>
-    <string name="local_nzb_error_gzip">Đây là tệp nén .gz/.nzb.gz — vui lòng giải nén trước.</string>
+    <string name="local_nzb_error_gzip">Tệp .gz/.nzb.gz không hợp lệ hoặc bị hỏng.</string>
     <string name="local_nzb_error_zip">Đây là tệp nén ZIP — vui lòng giải nén tệp .nzb trước.</string>
     <string name="local_nzb_error_rar">Đây là tệp nén RAR — vui lòng giải nén tệp .nzb trước.</string>
     <string name="local_nzb_error_7z">Đây là tệp nén 7z — vui lòng giải nén tệp .nzb trước.</string>

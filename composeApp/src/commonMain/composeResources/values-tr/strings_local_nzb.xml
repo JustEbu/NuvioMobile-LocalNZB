@@ -17,7 +17,7 @@
     <string name="local_nzb_error_cannot_read">Seçilen dosya açılamadı.</string>
     <string name="local_nzb_error_too_large">Dosya 50 MB boyutundan büyük.</string>
     <string name="local_nzb_error_empty">Dosya boş.</string>
-    <string name="local_nzb_error_gzip">Bu sıkıştırılmış bir .gz/.nzb.gz dosyası — lütfen önce çıkartın.</string>
+    <string name="local_nzb_error_gzip">Geçersiz veya bozuk .gz/.nzb.gz dosyası.</string>
     <string name="local_nzb_error_zip">Bu bir ZIP arşivi — lütfen önce .nzb dosyasını çıkartın.</string>
     <string name="local_nzb_error_rar">Bu bir RAR arşivi — lütfen önce .nzb dosyasını çıkartın.</string>
     <string name="local_nzb_error_7z">Bu bir 7z arşivi — lütfen önce .nzb dosyasını çıkartın.</string>

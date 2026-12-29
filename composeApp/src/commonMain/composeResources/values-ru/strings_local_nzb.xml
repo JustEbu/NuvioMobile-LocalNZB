@@ -17,7 +17,7 @@
     <string name="local_nzb_error_cannot_read">Не удалось открыть выбранный файл.</string>
     <string name="local_nzb_error_too_large">Файл больше 50 МБ.</string>
     <string name="local_nzb_error_empty">Файл пуст.</string>
-    <string name="local_nzb_error_gzip">Это сжатый файл .gz/.nzb.gz — сначала распакуйте его.</string>
+    <string name="local_nzb_error_gzip">Недопустимый или повреждённый файл .gz/.nzb.gz.</string>
     <string name="local_nzb_error_zip">Это архив ZIP — сначала извлеките файл .nzb.</string>
     <string name="local_nzb_error_rar">Это архив RAR — сначала извлеките файл .nzb.</string>
     <string name="local_nzb_error_7z">Это архив 7z — сначала извлеките файл .nzb.</string>

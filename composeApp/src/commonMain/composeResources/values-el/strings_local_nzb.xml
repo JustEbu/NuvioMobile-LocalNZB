@@ -17,7 +17,7 @@
     <string name="local_nzb_error_cannot_read">Δεν ήταν δυνατό το άνοιγμα του επιλεγμένου αρχείου.</string>
     <string name="local_nzb_error_too_large">Το αρχείο είναι μεγαλύτερο από 50 MB.</string>
     <string name="local_nzb_error_empty">Το αρχείο είναι κενό.</string>
-    <string name="local_nzb_error_gzip">Πρόκειται για συμπιεσμένο αρχείο .gz/.nzb.gz — αποσυμπιέστε το πρώτα.</string>
+    <string name="local_nzb_error_gzip">Μη έγκυρο ή κατεστραμμένο αρχείο .gz/.nzb.gz.</string>
     <string name="local_nzb_error_zip">Πρόκειται για αρχείο ZIP — εξαγάγετε πρώτα το αρχείο .nzb.</string>
     <string name="local_nzb_error_rar">Πρόκειται για αρχείο RAR — εξαγάγετε πρώτα το αρχείο .nzb.</string>
     <string name="local_nzb_error_7z">Πρόκειται για αρχείο 7z — εξαγάγετε πρώτα το αρχείο .nzb.</string>

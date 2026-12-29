@@ -17,7 +17,7 @@
     <string name="local_nzb_error_cannot_read">Não foi possível abrir o arquivo selecionado.</string>
     <string name="local_nzb_error_too_large">O arquivo é maior que 50 MB.</string>
     <string name="local_nzb_error_empty">O arquivo está vazio.</string>
-    <string name="local_nzb_error_gzip">Este é um arquivo compactado .gz/.nzb.gz — extraia-o primeiro.</string>
+    <string name="local_nzb_error_gzip">Arquivo .gz/.nzb.gz inválido ou corrompido.</string>
     <string name="local_nzb_error_zip">Este é um arquivo ZIP — extraia primeiro o arquivo .nzb.</string>
     <string name="local_nzb_error_rar">Este é um arquivo RAR — extraia primeiro o arquivo .nzb.</string>
     <string name="local_nzb_error_7z">Este é um arquivo 7z — extraia primeiro o arquivo .nzb.</string>

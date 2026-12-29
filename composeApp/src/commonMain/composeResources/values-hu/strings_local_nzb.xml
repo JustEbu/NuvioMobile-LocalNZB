@@ -17,7 +17,7 @@
     <string name="local_nzb_error_cannot_read">Nem sikerült megnyitni a kiválasztott fájlt.</string>
     <string name="local_nzb_error_too_large">A fájl nagyobb mint 50 MB.</string>
     <string name="local_nzb_error_empty">A fájl üres.</string>
-    <string name="local_nzb_error_gzip">Ez egy tömörített .gz/.nzb.gz fájl — kérjük, előbb csomagolja ki.</string>
+    <string name="local_nzb_error_gzip">Érvénytelen vagy sérült .gz/.nzb.gz fájl.</string>
     <string name="local_nzb_error_zip">Ez egy ZIP-archívum — kérjük, előbb csomagolja ki az .nzb fájlt.</string>
     <string name="local_nzb_error_rar">Ez egy RAR-archívum — kérjük, előbb csomagolja ki az .nzb fájlt.</string>
     <string name="local_nzb_error_7z">Ez egy 7z-archívum — kérjük, előbb csomagolja ki az .nzb fájlt.</string>

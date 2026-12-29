@@ -17,7 +17,7 @@
     <string name="local_nzb_error_cannot_read">無法開啟選取的檔案。</string>
     <string name="local_nzb_error_too_large">檔案大於 50 MB。</string>
     <string name="local_nzb_error_empty">檔案是空的。</string>
-    <string name="local_nzb_error_gzip">這是壓縮的 .gz/.nzb.gz 檔案，請先解壓縮。</string>
+    <string name="local_nzb_error_gzip">無效或損毀的 .gz/.nzb.gz 檔案。</string>
     <string name="local_nzb_error_zip">這是 ZIP 壓縮檔，請先解壓縮出 .nzb 檔案。</string>
     <string name="local_nzb_error_rar">這是 RAR 壓縮檔，請先解壓縮出 .nzb 檔案。</string>
     <string name="local_nzb_error_7z">這是 7z 壓縮檔，請先解壓縮出 .nzb 檔案。</string>
