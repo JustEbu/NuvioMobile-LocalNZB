@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_nzb_section_title">Yerel NZB dosyası</string>
+    <string name="local_nzb_open_title">NZB dosyası aç</string>
+    <string name="local_nzb_loading_title">NZB yükleniyor...</string>
+    <string name="local_nzb_open_desc_settings">İndirilen .nzb dosyasını doğrudan oynat (dizinleyici gerekmez)</string>
+    <string name="local_nzb_open_desc_search">Yerel dosya seç ve doğrudan yayınla</string>
+    <string name="local_nzb_recent_title">Son NZB dosyaları</string>
+    <string name="local_nzb_remove">Kaldır</string>
+    <string name="local_nzb_show_less">Daha az göster</string>
+    <string name="local_nzb_show_all">Tümünü göster (%1$d)</string>
+    <string name="local_nzb_error_no_provider">Lütfen önce Ayarlar → Usenet bölümünden en az bir etkin NNTP sağlayıcısı ekleyin.</string>
+    <string name="local_nzb_error_player_unavailable">Oynatıcı açılamadı.</string>
+    <string name="local_nzb_error_open_failed">NZB dosyası açılamadı.</string>
+    <string name="local_nzb_error_import_failed">NZB dosyası içe aktarılamadı.</string>
+    <string name="local_nzb_error_file_missing">Kaydedilen NZB dosyası artık bulunamıyor.</string>
+    <string name="local_nzb_error_cannot_read">Seçilen dosya açılamadı.</string>
+    <string name="local_nzb_error_too_large">Dosya 50 MB boyutundan büyük.</string>
+    <string name="local_nzb_error_empty">Dosya boş.</string>
+    <string name="local_nzb_error_gzip">Bu sıkıştırılmış bir .gz/.nzb.gz dosyası — lütfen önce çıkartın.</string>
+    <string name="local_nzb_error_zip">Bu bir ZIP arşivi — lütfen önce .nzb dosyasını çıkartın.</string>
+    <string name="local_nzb_error_rar">Bu bir RAR arşivi — lütfen önce .nzb dosyasını çıkartın.</string>
+    <string name="local_nzb_error_7z">Bu bir 7z arşivi — lütfen önce .nzb dosyasını çıkartın.</string>
+    <string name="local_nzb_error_pdf">Bu bir PDF dosyası, .nzb dosyası değil.</string>
+    <string name="local_nzb_error_xml">Geçersiz veya bozuk NZB dosyası (XML hatası).</string>
+    <string name="local_nzb_error_bad_root">Geçerli bir NZB dosyası değil (kök öğe &lt;%1$s&gt;).</string>
+    <string name="local_nzb_error_no_root">Dosya bir &lt;nzb&gt; öğesi içermiyor.</string>
+    <string name="local_nzb_error_no_segments">NZB dosyası geçerli dosya veya segment girdileri içermiyor.</string>
+</resources>

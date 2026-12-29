@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_nzb_section_title">File NZB locale</string>
+    <string name="local_nzb_open_title">Apri file NZB</string>
+    <string name="local_nzb_loading_title">Caricamento NZB...</string>
+    <string name="local_nzb_open_desc_settings">Riproduci direttamente un .nzb scaricato (nessun indexer richiesto)</string>
+    <string name="local_nzb_open_desc_search">Scegli un file locale e avvia subito</string>
+    <string name="local_nzb_recent_title">NZB recenti</string>
+    <string name="local_nzb_remove">Rimuovi</string>
+    <string name="local_nzb_show_less">Mostra meno</string>
+    <string name="local_nzb_show_all">Mostra tutti (%1$d)</string>
+    <string name="local_nzb_error_no_provider">Aggiungi prima almeno un provider NNTP attivo in Impostazioni → Usenet.</string>
+    <string name="local_nzb_error_player_unavailable">Impossibile aprire il player.</string>
+    <string name="local_nzb_error_open_failed">Impossibile aprire il file NZB.</string>
+    <string name="local_nzb_error_import_failed">Impossibile importare il file NZB.</string>
+    <string name="local_nzb_error_file_missing">Il file NZB salvato non è stato trovato.</string>
+    <string name="local_nzb_error_cannot_read">Impossibile aprire il file selezionato.</string>
+    <string name="local_nzb_error_too_large">Il file supera i 50 MB.</string>
+    <string name="local_nzb_error_empty">Il file è vuoto.</string>
+    <string name="local_nzb_error_gzip">Questo è un file compresso .gz/.nzb.gz — estrailo prima.</string>
+    <string name="local_nzb_error_zip">Questo è un archivio ZIP — estrai prima il file .nzb.</string>
+    <string name="local_nzb_error_rar">Questo è un archivio RAR — estrai prima il file .nzb.</string>
+    <string name="local_nzb_error_7z">Questo è un archivio 7z — estrai prima il file .nzb.</string>
+    <string name="local_nzb_error_pdf">Questo è un file PDF, non un file .nzb.</string>
+    <string name="local_nzb_error_xml">File NZB non valido o danneggiato (errore XML).</string>
+    <string name="local_nzb_error_bad_root">File NZB non valido (elemento radice &lt;%1$s&gt;).</string>
+    <string name="local_nzb_error_no_root">Il file non contiene un elemento &lt;nzb&gt;.</string>
+    <string name="local_nzb_error_no_segments">Il file NZB non contiene file o segmenti validi.</string>
+</resources>

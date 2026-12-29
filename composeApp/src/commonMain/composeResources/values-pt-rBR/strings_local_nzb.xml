@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_nzb_section_title">Arquivo NZB local</string>
+    <string name="local_nzb_open_title">Abrir arquivo NZB</string>
+    <string name="local_nzb_loading_title">Carregando NZB...</string>
+    <string name="local_nzb_open_desc_settings">Reproduzir um .nzb baixado diretamente (sem precisar de indexador)</string>
+    <string name="local_nzb_open_desc_search">Escolher arquivo local e reproduzir direto</string>
+    <string name="local_nzb_recent_title">NZBs recentes</string>
+    <string name="local_nzb_remove">Remover</string>
+    <string name="local_nzb_show_less">Mostrar menos</string>
+    <string name="local_nzb_show_all">Mostrar todos (%1$d)</string>
+    <string name="local_nzb_error_no_provider">Adicione primeiro pelo menos um provedor NNTP ativo em Configurações → Usenet.</string>
+    <string name="local_nzb_error_player_unavailable">Não foi possível abrir o player.</string>
+    <string name="local_nzb_error_open_failed">Não foi possível abrir o arquivo NZB.</string>
+    <string name="local_nzb_error_import_failed">Não foi possível importar o arquivo NZB.</string>
+    <string name="local_nzb_error_file_missing">O arquivo NZB salvo não foi mais encontrado.</string>
+    <string name="local_nzb_error_cannot_read">Não foi possível abrir o arquivo selecionado.</string>
+    <string name="local_nzb_error_too_large">O arquivo é maior que 50 MB.</string>
+    <string name="local_nzb_error_empty">O arquivo está vazio.</string>
+    <string name="local_nzb_error_gzip">Este é um arquivo compactado .gz/.nzb.gz — extraia-o primeiro.</string>
+    <string name="local_nzb_error_zip">Este é um arquivo ZIP — extraia primeiro o arquivo .nzb.</string>
+    <string name="local_nzb_error_rar">Este é um arquivo RAR — extraia primeiro o arquivo .nzb.</string>
+    <string name="local_nzb_error_7z">Este é um arquivo 7z — extraia primeiro o arquivo .nzb.</string>
+    <string name="local_nzb_error_pdf">Este é um arquivo PDF, não um arquivo .nzb.</string>
+    <string name="local_nzb_error_xml">Arquivo NZB inválido ou corrompido (erro de XML).</string>
+    <string name="local_nzb_error_bad_root">Arquivo NZB inválido (elemento raiz &lt;%1$s&gt;).</string>
+    <string name="local_nzb_error_no_root">O arquivo não contém um elemento &lt;nzb&gt;.</string>
+    <string name="local_nzb_error_no_segments">O arquivo NZB não contém arquivos ou segmentos válidos.</string>
+</resources>

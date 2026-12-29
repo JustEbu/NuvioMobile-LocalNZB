@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_nzb_section_title">Fichier NZB local</string>
+    <string name="local_nzb_open_title">Ouvrir un fichier NZB</string>
+    <string name="local_nzb_loading_title">Chargement du NZB...</string>
+    <string name="local_nzb_open_desc_settings">Lire directement un fichier .nzb téléchargé (aucun indexeur requis)</string>
+    <string name="local_nzb_open_desc_search">Choisir un fichier local &amp; diffuser directement</string>
+    <string name="local_nzb_recent_title">NZB récents</string>
+    <string name="local_nzb_remove">Supprimer</string>
+    <string name="local_nzb_show_less">Afficher moins</string>
+    <string name="local_nzb_show_all">Tout afficher (%1$d)</string>
+    <string name="local_nzb_error_no_provider">Veuillez d\'abord ajouter au moins un fournisseur NNTP actif dans Paramètres → Usenet.</string>
+    <string name="local_nzb_error_player_unavailable">Impossible d\'ouvrir le lecteur.</string>
+    <string name="local_nzb_error_open_failed">Impossible d\'ouvrir le fichier NZB.</string>
+    <string name="local_nzb_error_import_failed">Impossible d\'importer le fichier NZB.</string>
+    <string name="local_nzb_error_file_missing">Le fichier NZB enregistré est introuvable.</string>
+    <string name="local_nzb_error_cannot_read">Impossible d\'ouvrir le fichier sélectionné.</string>
+    <string name="local_nzb_error_too_large">Le fichier dépasse 50 Mo.</string>
+    <string name="local_nzb_error_empty">Le fichier est vide.</string>
+    <string name="local_nzb_error_gzip">Il s\'agit d\'un fichier compressé .gz/.nzb.gz — veuillez d\'abord l\'extraire.</string>
+    <string name="local_nzb_error_zip">Il s\'agit d\'une archive ZIP — veuillez d\'abord extraire le fichier .nzb.</string>
+    <string name="local_nzb_error_rar">Il s\'agit d\'une archive RAR — veuillez d\'abord extraire le fichier .nzb.</string>
+    <string name="local_nzb_error_7z">Il s\'agit d\'une archive 7z — veuillez d\'abord extraire le fichier .nzb.</string>
+    <string name="local_nzb_error_pdf">Il s\'agit d\'un fichier PDF, pas d\'un fichier .nzb.</string>
+    <string name="local_nzb_error_xml">Fichier NZB invalide ou corrompu (erreur XML).</string>
+    <string name="local_nzb_error_bad_root">Fichier NZB invalide (élément racine &lt;%1$s&gt;).</string>
+    <string name="local_nzb_error_no_root">Le fichier ne contient pas d\'élément &lt;nzb&gt;.</string>
+    <string name="local_nzb_error_no_segments">Le fichier NZB ne contient aucune entrée de fichier ou de segment valide.</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_nzb_section_title">Локальный файл NZB</string>
+    <string name="local_nzb_open_title">Открыть файл NZB</string>
+    <string name="local_nzb_loading_title">Загрузка NZB...</string>
+    <string name="local_nzb_open_desc_settings">Воспроизвести скачанный .nzb напрямую (индексатор не нужен)</string>
+    <string name="local_nzb_open_desc_search">Выбрать локальный файл и смотреть сразу</string>
+    <string name="local_nzb_recent_title">Недавние NZB</string>
+    <string name="local_nzb_remove">Удалить</string>
+    <string name="local_nzb_show_less">Скрыть</string>
+    <string name="local_nzb_show_all">Показать все (%1$d)</string>
+    <string name="local_nzb_error_no_provider">Сначала добавьте хотя бы одного активного NNTP-провайдера в Настройки → Usenet.</string>
+    <string name="local_nzb_error_player_unavailable">Не удалось открыть плеер.</string>
+    <string name="local_nzb_error_open_failed">Не удалось открыть файл NZB.</string>
+    <string name="local_nzb_error_import_failed">Не удалось импортировать файл NZB.</string>
+    <string name="local_nzb_error_file_missing">Сохранённый файл NZB больше не найден.</string>
+    <string name="local_nzb_error_cannot_read">Не удалось открыть выбранный файл.</string>
+    <string name="local_nzb_error_too_large">Файл больше 50 МБ.</string>
+    <string name="local_nzb_error_empty">Файл пуст.</string>
+    <string name="local_nzb_error_gzip">Это сжатый файл .gz/.nzb.gz — сначала распакуйте его.</string>
+    <string name="local_nzb_error_zip">Это архив ZIP — сначала извлеките файл .nzb.</string>
+    <string name="local_nzb_error_rar">Это архив RAR — сначала извлеките файл .nzb.</string>
+    <string name="local_nzb_error_7z">Это архив 7z — сначала извлеките файл .nzb.</string>
+    <string name="local_nzb_error_pdf">Это файл PDF, а не .nzb.</string>
+    <string name="local_nzb_error_xml">Недопустимый или повреждённый файл NZB (ошибка XML).</string>
+    <string name="local_nzb_error_bad_root">Недопустимый файл NZB (корневой элемент &lt;%1$s&gt;).</string>
+    <string name="local_nzb_error_no_root">Файл не содержит элемент &lt;nzb&gt;.</string>
+    <string name="local_nzb_error_no_segments">Файл NZB не содержит корректных файлов или сегментов.</string>
+</resources>

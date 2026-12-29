@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_nzb_section_title">Τοπικό αρχείο NZB</string>
+    <string name="local_nzb_open_title">Άνοιγμα αρχείου NZB</string>
+    <string name="local_nzb_loading_title">Φόρτωση NZB...</string>
+    <string name="local_nzb_open_desc_settings">Άμεση αναπαραγωγή ληφθέντος .nzb (δεν απαιτείται indexer)</string>
+    <string name="local_nzb_open_desc_search">Επιλογή τοπικού αρχείου &amp; άμεση ροή</string>
+    <string name="local_nzb_recent_title">Πρόσφατα NZB</string>
+    <string name="local_nzb_remove">Αφαίρεση</string>
+    <string name="local_nzb_show_less">Λιγότερα</string>
+    <string name="local_nzb_show_all">Εμφάνιση όλων (%1$d)</string>
+    <string name="local_nzb_error_no_provider">Προσθέστε πρώτα τουλάχιστον έναν ενεργό πάροχο NNTP στις Ρυθμίσεις → Usenet.</string>
+    <string name="local_nzb_error_player_unavailable">Δεν ήταν δυνατό το άνοιγμα του προγράμματος αναπαραγωγής.</string>
+    <string name="local_nzb_error_open_failed">Δεν ήταν δυνατό το άνοιγμα του αρχείου NZB.</string>
+    <string name="local_nzb_error_import_failed">Δεν ήταν δυνατή η εισαγωγή του αρχείου NZB.</string>
+    <string name="local_nzb_error_file_missing">Το αποθηκευμένο αρχείο NZB δεν βρέθηκε πλέον.</string>
+    <string name="local_nzb_error_cannot_read">Δεν ήταν δυνατό το άνοιγμα του επιλεγμένου αρχείου.</string>
+    <string name="local_nzb_error_too_large">Το αρχείο είναι μεγαλύτερο από 50 MB.</string>
+    <string name="local_nzb_error_empty">Το αρχείο είναι κενό.</string>
+    <string name="local_nzb_error_gzip">Πρόκειται για συμπιεσμένο αρχείο .gz/.nzb.gz — αποσυμπιέστε το πρώτα.</string>
+    <string name="local_nzb_error_zip">Πρόκειται για αρχείο ZIP — εξαγάγετε πρώτα το αρχείο .nzb.</string>
+    <string name="local_nzb_error_rar">Πρόκειται για αρχείο RAR — εξαγάγετε πρώτα το αρχείο .nzb.</string>
+    <string name="local_nzb_error_7z">Πρόκειται για αρχείο 7z — εξαγάγετε πρώτα το αρχείο .nzb.</string>
+    <string name="local_nzb_error_pdf">Πρόκειται για αρχείο PDF και όχι .nzb.</string>
+    <string name="local_nzb_error_xml">Μη έγκυρο ή κατεστραμμένο αρχείο NZB (σφάλμα XML).</string>
+    <string name="local_nzb_error_bad_root">Μη έγκυρο αρχείο NZB (ριζικό στοιχείο &lt;%1$s&gt;).</string>
+    <string name="local_nzb_error_no_root">Το αρχείο δεν περιέχει στοιχείο &lt;nzb&gt;.</string>
+    <string name="local_nzb_error_no_segments">Το αρχείο NZB δεν περιέχει έγκυρες εγγραφές αρχείων ή τμημάτων.</string>
+</resources>

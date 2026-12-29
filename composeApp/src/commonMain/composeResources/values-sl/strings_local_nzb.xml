@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_nzb_section_title">Lokalna datoteka NZB</string>
+    <string name="local_nzb_open_title">Odpri datoteko NZB</string>
+    <string name="local_nzb_loading_title">Nalaganje NZB...</string>
+    <string name="local_nzb_open_desc_settings">Neposredno predvajaj preneseno datoteko .nzb (indekser ni potreben)</string>
+    <string name="local_nzb_open_desc_search">Izberi lokalno datoteko in predvajaj takoj</string>
+    <string name="local_nzb_recent_title">Nedavne datoteke NZB</string>
+    <string name="local_nzb_remove">Odstrani</string>
+    <string name="local_nzb_show_less">Prikaži manj</string>
+    <string name="local_nzb_show_all">Prikaži vse (%1$d)</string>
+    <string name="local_nzb_error_no_provider">Najprej dodajte vsaj enega aktivnega ponudnika NNTP v Nastavitve → Usenet.</string>
+    <string name="local_nzb_error_player_unavailable">Predvajalnika ni bilo mogoče odpreti.</string>
+    <string name="local_nzb_error_open_failed">Datoteke NZB ni bilo mogoče odpreti.</string>
+    <string name="local_nzb_error_import_failed">Datoteke NZB ni bilo mogoče uvoziti.</string>
+    <string name="local_nzb_error_file_missing">Shranjene datoteke NZB ni več mogoče najti.</string>
+    <string name="local_nzb_error_cannot_read">Izbrane datoteke ni bilo mogoče odpreti.</string>
+    <string name="local_nzb_error_too_large">Datoteka je večja od 50 MB.</string>
+    <string name="local_nzb_error_empty">Datoteka je prazna.</string>
+    <string name="local_nzb_error_gzip">To je stisnjena datoteka .gz/.nzb.gz — najprej jo razpakirajte.</string>
+    <string name="local_nzb_error_zip">To je arhiv ZIP — najprej razpakirajte datoteko .nzb.</string>
+    <string name="local_nzb_error_rar">To je arhiv RAR — najprej razpakirajte datoteko .nzb.</string>
+    <string name="local_nzb_error_7z">To je arhiv 7z — najprej razpakirajte datoteko .nzb.</string>
+    <string name="local_nzb_error_pdf">To je datoteka PDF in ne .nzb.</string>
+    <string name="local_nzb_error_xml">Neveljavna ali poškodovana datoteka NZB (napaka XML).</string>
+    <string name="local_nzb_error_bad_root">Neveljavna datoteka NZB (korenski element je &lt;%1$s&gt;).</string>
+    <string name="local_nzb_error_no_root">Datoteka ne vsebuje elementa &lt;nzb&gt;.</string>
+    <string name="local_nzb_error_no_segments">Datoteka NZB ne vsebuje veljavnih datotek ali segmentov.</string>
+</resources>

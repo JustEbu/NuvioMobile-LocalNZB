@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_nzb_section_title">Helyi NZB-fájl</string>
+    <string name="local_nzb_open_title">NZB-fájl megnyitása</string>
+    <string name="local_nzb_loading_title">NZB betöltése...</string>
+    <string name="local_nzb_open_desc_settings">Letöltött .nzb közvetlen lejátszása (indexelő nélkül)</string>
+    <string name="local_nzb_open_desc_search">Helyi fájl kiválasztása és azonnali lejátszás</string>
+    <string name="local_nzb_recent_title">Legutóbbi NZB-k</string>
+    <string name="local_nzb_remove">Törlés</string>
+    <string name="local_nzb_show_less">Kevesebb</string>
+    <string name="local_nzb_show_all">Összes (%1$d)</string>
+    <string name="local_nzb_error_no_provider">Kérjük, előbb adjon hozzá legalább egy aktív NNTP-szolgáltatót a Beállítások → Usenet menüben.</string>
+    <string name="local_nzb_error_player_unavailable">Nem sikerült megnyitni a lejátszót.</string>
+    <string name="local_nzb_error_open_failed">Nem sikerült megnyitni az NZB-fájlt.</string>
+    <string name="local_nzb_error_import_failed">Nem sikerült importálni az NZB-fájlt.</string>
+    <string name="local_nzb_error_file_missing">A mentett NZB-fájl már nem található.</string>
+    <string name="local_nzb_error_cannot_read">Nem sikerült megnyitni a kiválasztott fájlt.</string>
+    <string name="local_nzb_error_too_large">A fájl nagyobb mint 50 MB.</string>
+    <string name="local_nzb_error_empty">A fájl üres.</string>
+    <string name="local_nzb_error_gzip">Ez egy tömörített .gz/.nzb.gz fájl — kérjük, előbb csomagolja ki.</string>
+    <string name="local_nzb_error_zip">Ez egy ZIP-archívum — kérjük, előbb csomagolja ki az .nzb fájlt.</string>
+    <string name="local_nzb_error_rar">Ez egy RAR-archívum — kérjük, előbb csomagolja ki az .nzb fájlt.</string>
+    <string name="local_nzb_error_7z">Ez egy 7z-archívum — kérjük, előbb csomagolja ki az .nzb fájlt.</string>
+    <string name="local_nzb_error_pdf">Ez egy PDF-fájl, nem .nzb fájl.</string>
+    <string name="local_nzb_error_xml">Érvénytelen vagy sérült NZB-fájl (XML-hiba).</string>
+    <string name="local_nzb_error_bad_root">Érvénytelen NZB-fájl (gyökérelem: &lt;%1$s&gt;).</string>
+    <string name="local_nzb_error_no_root">A fájl nem tartalmaz &lt;nzb&gt; elemet.</string>
+    <string name="local_nzb_error_no_segments">Az NZB-fájl nem tartalmaz érvényes fájl- vagy szegmensbejegyzéseket.</string>
+</resources>

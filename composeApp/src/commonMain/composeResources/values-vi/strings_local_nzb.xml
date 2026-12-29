@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_nzb_section_title">Tệp NZB cục bộ</string>
+    <string name="local_nzb_open_title">Mở tệp NZB</string>
+    <string name="local_nzb_loading_title">Đang tải NZB...</string>
+    <string name="local_nzb_open_desc_settings">Phát trực tiếp tệp .nzb đã tải xuống (không cần trình lập chỉ mục)</string>
+    <string name="local_nzb_open_desc_search">Chọn tệp cục bộ &amp; phát trực tiếp</string>
+    <string name="local_nzb_recent_title">NZB gần đây</string>
+    <string name="local_nzb_remove">Xóa</string>
+    <string name="local_nzb_show_less">Thu gọn</string>
+    <string name="local_nzb_show_all">Hiển thị tất cả (%1$d)</string>
+    <string name="local_nzb_error_no_provider">Vui lòng thêm ít nhất một nhà cung cấp NNTP đang hoạt động trong Cài đặt → Usenet trước.</string>
+    <string name="local_nzb_error_player_unavailable">Không thể mở trình phát.</string>
+    <string name="local_nzb_error_open_failed">Không thể mở tệp NZB.</string>
+    <string name="local_nzb_error_import_failed">Không thể nhập tệp NZB.</string>
+    <string name="local_nzb_error_file_missing">Không còn tìm thấy tệp NZB đã lưu.</string>
+    <string name="local_nzb_error_cannot_read">Không thể mở tệp đã chọn.</string>
+    <string name="local_nzb_error_too_large">Tệp lớn hơn 50 MB.</string>
+    <string name="local_nzb_error_empty">Tệp trống.</string>
+    <string name="local_nzb_error_gzip">Đây là tệp nén .gz/.nzb.gz — vui lòng giải nén trước.</string>
+    <string name="local_nzb_error_zip">Đây là tệp nén ZIP — vui lòng giải nén tệp .nzb trước.</string>
+    <string name="local_nzb_error_rar">Đây là tệp nén RAR — vui lòng giải nén tệp .nzb trước.</string>
+    <string name="local_nzb_error_7z">Đây là tệp nén 7z — vui lòng giải nén tệp .nzb trước.</string>
+    <string name="local_nzb_error_pdf">Đây là tệp PDF, không phải tệp .nzb.</string>
+    <string name="local_nzb_error_xml">Tệp NZB không hợp lệ hoặc bị hỏng (lỗi XML).</string>
+    <string name="local_nzb_error_bad_root">Không phải tệp NZB hợp lệ (phần tử gốc là &lt;%1$s&gt;).</string>
+    <string name="local_nzb_error_no_root">Tệp không chứa phần tử &lt;nzb&gt;.</string>
+    <string name="local_nzb_error_no_segments">Tệp NZB không chứa tệp hoặc phân đoạn hợp lệ.</string>
+</resources>
