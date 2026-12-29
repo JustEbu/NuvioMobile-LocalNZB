@@ -1,0 +1,64 @@
+name: Build LocalNZB APK
+
+on:
+  push:
+    branches: [cmp-rewrite]
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-local-nzb-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-release:
+    name: Build & Publish fullDebug APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Prepare runtime properties
+        run: touch local.properties
+
+      - name: Build fullDebug APK
+        run: ./gradlew :androidApp:assembleFullDebug -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore --stacktrace
+
+      - name: Upload artifact (90 days)
+        uses: actions/upload-artifact@v7
+        with:
+          name: NuvioMobile-LocalNZB-debug
+          path: androidApp/build/outputs/apk/full/debug/androidApp-full-debug.apk
+          archive: false
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish to rolling release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="latest-local-nzb"
+          APK="NuvioMobile-LocalNZB-debug.apk"
+          SHORT_SHA="${GITHUB_SHA::7}"
+          cp androidApp/build/outputs/apk/full/debug/androidApp-full-debug.apk "$APK"
+          NOTES="Automatic Android fullDebug build with direct local NZB import (commit \`${SHORT_SHA}\`)."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+            gh release edit "$TAG" --title "Latest LocalNZB Build (${SHORT_SHA})" --notes "$NOTES"
+          else
+            gh release create "$TAG" "$APK" --prerelease --title "Latest LocalNZB Build (${SHORT_SHA})" --notes "$NOTES"
+          fi
