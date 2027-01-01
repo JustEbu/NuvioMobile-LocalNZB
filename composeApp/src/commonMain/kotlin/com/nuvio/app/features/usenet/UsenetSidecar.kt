@@ -455,7 +455,7 @@ internal class UsenetSidecar(
 
     /** The release behind [url] showed its first frame: remember it, and log how the open went. */
     fun firstFrame(url: String) {
-        synchronized(playingLock) { playing[url] }?.let {
+        synchronized(playingLock) { playing[url] }?.takeUnless { it.addonId == LOCAL_NZB_ADDON_ID }?.let {
             unplayable.recordPlayed(it)
             stats?.played(it.nzbUrl)
         }
@@ -498,7 +498,7 @@ internal class UsenetSidecar(
 
     /** Playback of [url] failed with the engine's [failure] kind; repeatable kinds are remembered. */
     fun playbackFailed(url: String, failure: String?) {
-        synchronized(playingLock) { playing[url] }?.let {
+        synchronized(playingLock) { playing[url] }?.takeUnless { it.addonId == LOCAL_NZB_ADDON_ID }?.let {
             unplayable.record(it, failure)
             if (failure in UnplayableReleases.KINDS) stats?.unavailable(it.nzbUrl)
         }
