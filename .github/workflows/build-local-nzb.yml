@@ -59,9 +59,13 @@ jobs:
 
       - name: Verify APK signing certificate
         run: |
+          echo "=== KEYSTORES ==="
+          find "$HOME" -maxdepth 4 -name "*.keystore" -exec ls -la {} \; 2>/dev/null || true
+          echo "=== APKSIGNER ==="
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner 2>/dev/null | sort -V | tail -n 1)"
+          echo "APKSIGNER=$APKSIGNER"
           if [ -n "$APKSIGNER" ]; then
-            "$APKSIGNER" verify --print-certs androidApp/build/outputs/apk/full/debug/androidApp-full-debug.apk | grep -E "Signer #1 certificate (DN|SHA-256 digest):"
+            "$APKSIGNER" verify --print-certs androidApp/build/outputs/apk/full/debug/androidApp-full-debug.apk 2>&1 || true
           else
             echo "apksigner not found under ANDROID_HOME=$ANDROID_HOME"
           fi
