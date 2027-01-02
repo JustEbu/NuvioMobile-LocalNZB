@@ -42,9 +42,13 @@ jobs:
         env:
           DEBUG_KEYSTORE_BASE64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
         run: |
+          echo "HOME=$HOME ANDROID_USER_HOME=${ANDROID_USER_HOME:-<unset>}"
           if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
             mkdir -p "$HOME/.android"
             printf '%s' "$DEBUG_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
+            echo "Keystore size: $(wc -c < "$HOME/.android/debug.keystore") bytes"
+            keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey | grep -E "Alias name:|Owner:|SHA256:"
+            echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
             echo "Restored fixed debug keystore."
           else
             echo "::warning::ANDROID_DEBUG_KEYSTORE_BASE64 is not set; using ephemeral debug keystore."
@@ -52,6 +56,15 @@ jobs:
 
       - name: Build fullDebug APK
         run: ./gradlew :androidApp:assembleFullDebug -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore --stacktrace
+
+      - name: Verify APK signing certificate
+        run: |
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner 2>/dev/null | sort -V | tail -n 1)"
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --print-certs androidApp/build/outputs/apk/full/debug/androidApp-full-debug.apk | grep -E "Signer #1 certificate (DN|SHA-256 digest):"
+          else
+            echo "apksigner not found under ANDROID_HOME=$ANDROID_HOME"
+          fi
 
       - name: Upload artifact (90 days)
         uses: actions/upload-artifact@v7
