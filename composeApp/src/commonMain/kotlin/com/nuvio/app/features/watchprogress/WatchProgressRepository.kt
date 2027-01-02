@@ -1,5 +1,7 @@
 package com.nuvio.app.features.watchprogress
 
+import com.nuvio.app.features.usenet.LOCAL_NZB_ADDON_ID
+
 import co.touchlab.kermit.Logger
 import com.nuvio.app.core.auth.AuthRepository
 import com.nuvio.app.core.auth.AuthState
@@ -1367,6 +1369,7 @@ object WatchProgressRepository {
         syncRemote: Boolean,
         contentEndPercent: Double? = null,
     ) {
+        if (session.parentMetaId.startsWith("$LOCAL_NZB_ADDON_ID:")) return
         val targetProfileId = session.profileId
         val positionMs = snapshot.positionMs.coerceAtLeast(0L)
         val durationMs = snapshot.durationMs.coerceAtLeast(0L)
@@ -1806,17 +1809,18 @@ object WatchProgressRepository {
 
     private fun replaceLocalEntries(entries: Collection<WatchProgressEntry>) {
         synchronized(entriesLock) {
-            entriesByProgressKey = entries.newestByProgressKey().toMutableMap()
+            entriesByProgressKey = entries.filterNot { it.parentMetaId.startsWith("$LOCAL_NZB_ADDON_ID:") }.newestByProgressKey().toMutableMap()
         }
     }
 
     private fun replaceLocalEntries(entries: Map<String, WatchProgressEntry>) {
         synchronized(entriesLock) {
-            entriesByProgressKey = entries.values.newestByProgressKey().toMutableMap()
+            entriesByProgressKey = entries.values.filterNot { it.parentMetaId.startsWith("$LOCAL_NZB_ADDON_ID:") }.newestByProgressKey().toMutableMap()
         }
     }
 
     private fun upsertLocalEntry(entry: WatchProgressEntry) {
+        if (entry.parentMetaId.startsWith("$LOCAL_NZB_ADDON_ID:")) return
         synchronized(entriesLock) {
             val resolvedEntry = entry.withResolvedProgressKey()
             entriesByProgressKey[resolvedEntry.resolvedProgressKey()] = resolvedEntry
